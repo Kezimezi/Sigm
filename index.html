@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Walentykowa strona 💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffd6e8, #ff8fbf);
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff;
+      padding: 32px 28px;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+    }
+
+    .gif-wrapper img {
+      max-width: 180px;
+      border-radius: 16px;
+      margin: 20px 0;
+      animation: shake 0.6s infinite ease-in-out;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-3px, 2px); }
+      50% { transform: translate(3px, -2px); }
+      75% { transform: translate(-2px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .btn-yes {
+      background: #ff4f8b;
+      color: #fff;
+    }
+
+    .btn-no {
+      background: #ffe4f0;
+      color: #7a2757;
+    }
+
+    .message {
+      margin-top: 18px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 3s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.8); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7e4e6e8b4b.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Zostaniesz moją Walentynką? 💘</h1>
+
+  <div class="gif-wrapper">
+    <img src="https://media.tenor.com/VIChDQ6ejRQAAAAj/jumping-bear-hearts-no-png.gif">
+  </div>
+
+  <div class="buttons">
+    <button class="btn-yes" onclick="yes()">TAK 💖</button>
+    <button class="btn-no" onclick="no()">NIE 🙈</button>
+  </div>
+
+  <div class="message" id="msg"></div>
+</div>
+
+<script>
+function yes() {
+  document.getElementById("msg").innerText = "Wiedziałem! 💘🥰";
+  for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 2 + Math.random() * 2 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+}
+
+const noMessages = [
+  "Zastanów się jeszcze raz... 🥺",
+  "Naprawdę nie chcesz? 😔",
+  "Może jednak? 😥",
+  "To ostatnia szansa! 😭",
+  "Proszę... 🙏",
+  "Jeszcze raz przemyśl! 😟"
+];
+let noClickCount = 0;
+
+function no() {
+  const btnNo = document.querySelector('.btn-no');
+  btnNo.innerText = noMessages[noClickCount % noMessages.length];
+  noClickCount++;
+}
+</script>
+
+</body>
+</html>
